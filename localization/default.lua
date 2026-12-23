@@ -869,6 +869,273 @@ return {
                 },
             },
         },
+        Spectral = {
+			c_j8mod_vestige = {
+				name = "Vestige",
+				text = {
+                    "Lose {C:money}$#1#{} and",
+                    "creates the last",
+                    "consumed {C:attention}Tag{}",
+                    "{C:inactive}(Currently {C:attention}#2#{C:inactive})"
+				}
+			},
+            c_j8mod_vestige_utdr = {
+				name = "Grand Hammer",
+				text = {
+                    "Lose {C:money}$#1#{} and",
+                    "creates the last",
+                    "consumed {C:attention}Tag{}",
+                    "{C:inactive}(Currently {C:attention}#2#{C:inactive})"
+				}
+			},
+            c_j8mod_vestige_utdr_blackshard = {
+				name = "Grand Hammer",
+				text = {
+                    "Creates the last",
+                    "consumed {C:attention}Tag{}",
+                    "{C:inactive}(Currently {C:attention}#2#{C:inactive})"
+				}
+			},
+            c_j8mod_gravity = {
+				name = "Gravity",
+				text = {
+                    "Upgrades level of a",
+                    "{C:attention}random #1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
+                    "downgrades level of {C:attention}most{}",
+                    "{C:attention}played #1#{} by {C:attention}#3#{} levels", -- "k_poker_hand"
+                    "{C:inactive}(Currently {C:attention}#4#{C:inactive})" -- most recent poker hand
+				}
+			},
+            c_j8mod_gravity_utdr = {
+				name = "Coldwater",
+				text = {
+                    "Upgrades level of a",
+                    "{C:attention}random #1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
+                    "downgrades level of {C:attention}most{}",
+                    "{C:attention}played #1#{} by {C:attention}#3#{} levels", -- "k_poker_hand"
+                    "{C:inactive}(Currently {C:attention}#4#{C:inactive})" -- most recent poker hand
+				}
+			},
+            c_j8mod_gravity_utdr_blackshard = {
+				name = "Coldwater",
+				text = {
+                    "Upgrades level of a",
+                    "{C:attention}random #1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
+				}
+			},
+            c_j8mod_acolyte = {
+				name = "Acolyte",
+				text = {
+                    "Decreases rank of",
+                    "{C:attention}all{} cards in hand",
+                    "and creates {C:attention}#1#{}",
+                    "random Tags",
+				}
+			},
+            c_j8mod_acolyte_utdr = {
+				name = "Legend of LIGHT",
+				text = {
+                    "Decreases rank of",
+                    "{C:attention}all{} cards in hand",
+                    "and creates {C:attention}#1#{}",
+                    "random Tags",
+				}
+			},
+            c_j8mod_acolyte_utdr_blackshard = {
+				name = "Legend of LIGHT",
+				text = {
+                    "Creates {C:attention}#1#{}",
+                    "random Tags",
+				}
+			},
+            c_j8mod_feeblemind = {
+				name = "Feeblemind",
+				text = {
+                    "Randomizes the {C:attention}rank{} of",
+                    "{C:attention}all{} cards in hand and",
+                    "creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_feeblemind_utdr = {
+				name = "Legend of DREAMS",
+				text = {
+                    "Randomizes the {C:attention}rank{} of",
+                    "{C:attention}all{} cards in hand and",
+                    "creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_feeblemind_utdr_blackshard = {
+				name = "Legend of DREAMS",
+				text = {
+                    "Creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_youkai = {
+				name = "Youkai",
+				text = {
+                    "Randomizes the {C:attention}suit{} of",
+                    "{C:attention}all{} cards in hand and",
+                    "creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_youkai_utdr = {
+				name = "Legend of HOPE",
+				text = {
+                    "Randomizes the {C:attention}suit{} of",
+                    "{C:attention}all{} cards in hand and",
+                    "creates a {C:attention}#1#{}"
+                }
+			},
+            c_j8mod_youkai_utdr_blackshard = {
+				name = "Legend of HOPE",
+				text = {
+                    "Creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_therian = {
+				name = "Therian",
+				text = {
+                    "Destroys all {C:attention}face cards{}",
+                    "held in hand and",
+                    "creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_therian_utdr = {
+				name = "Legend of DARK",
+				text = {
+                    "Destroys all {C:attention}face cards{}",
+                    "held in hand and",
+                    "creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_therian_utdr_blackshard = {
+				name = "Legend of DARK",
+				text = {
+                    "Creates a {C:attention}#1#{}"
+				}
+			},
+            c_j8mod_metamorphosis = {
+				name = "Metamorphosis",
+				text = {
+                    "Creates a {C:dark_edition}#1#{},",
+                    "{C:dark_edition}#2#{}, and {C:dark_edition}#3#{},",
+                    "turns the next non-Boss Blind",
+                    "into a Boss Blind"
+				}
+			},
+            c_j8mod_metamorphosis_utdr = {
+				name = "Angel's Heaven",
+				text = {
+                    "Creates a {C:dark_edition}#1#{},",
+                    "{C:dark_edition}#2#{}, and {C:dark_edition}#3#{},",
+                    "turns the next non-Boss Blind",
+                    "into a Boss Blind"
+				}
+			},
+            c_j8mod_metamorphosis_utdr_blackshard = {
+				name = "Angel's Heaven",
+				text = {
+                    "Creates a {C:dark_edition}#1#{},",
+                    "{C:dark_edition}#2#{}, and {C:dark_edition}#3#{}",
+				}
+			},
+            c_j8mod_construct = {
+				name = "Construct",
+				text = {
+                    "{C:attention}Doubles{} score requirement",
+                    "of next Blind and",
+                    "creates an {V:1}#1#{} #2#", -- {rarity} Joker
+                    "with a random {C:dark_edition}#3#", -- edition
+                    "{C:inactive}(Must have room)"
+				}
+			},
+            c_j8mod_construct_utdr = {
+				name = "Gallery",
+				text = {
+                    "{C:attention}Doubles{} score requirement",
+                    "of next Blind and",
+                    "creates an {V:1}#1#{} #2#", -- {rarity} Joker
+                    "with a random {C:dark_edition}#3#", -- edition
+                    "{C:inactive}(Must have room)"
+				}
+			},
+            c_j8mod_construct_utdr_blackshard = {
+				name = "Gallery",
+				text = {
+                    "Creates an {V:1}#1#{} #2#", -- {rarity} Joker
+                    "with a random {C:dark_edition}#3#", -- edition
+                    "{C:inactive}(Must have room)"
+				}
+			},
+            c_j8mod_synthesis = {
+				name = "Synthesis",
+				text = {
+                    "{C:green}#1# in #2#{} chance to",
+                    "redeem a random {C:attention}#1#" -- Voucher
+				}
+			},
+            c_j8mod_synthesis_utdr = {
+				name = "Roots",
+				text = {
+                    "{C:green}#1# in #2#{} chance to",
+                    "redeem a random {C:attention}#1#" -- Voucher
+				}
+			},
+            c_j8mod_synthesis_utdr_blackshard = {
+				name = "Roots",
+				text = {
+                    "Redeems a random {C:attention}#1#" -- Voucher
+				}
+			},
+            c_j8mod_euphoria = {
+				name = "Euphoria",
+				text = {
+                    "Add a {C:j8mod_latex}#1#{}",
+                    "to {C:attention}#2#{} selected",
+                    "card in your hand",
+				}
+			},
+            c_j8mod_euphoria_utdr = {
+				name = "Fountain of Darkness",
+				text = {
+                    "Add a {C:j8mod_latex}#1#{}",
+                    "to {C:attention}#2#{} selected",
+                    "card in your hand",
+				}
+			},
+            c_j8mod_euphoria_utdr_blackshard = {
+				name = "Fountain of Darkness",
+				text = {
+                    "Add a {C:j8mod_latex}#1#{}",
+                    "to {C:attention}#2#{} selected",
+                    "card in your hand",
+				}
+			},
+            c_j8mod_silence = {
+				name = "Silence",
+				text = {
+                    "Add a {C:j8mod_vacuum}#1#{}",
+                    "to {C:attention}#2#{} selected",
+                    "card in your hand",
+				}
+			},
+            c_j8mod_silence_utdr = {
+				name = "Endless Night",
+				text = {
+                    "Add a {C:j8mod_vacuum}#1#{}",
+                    "to {C:attention}#2#{} selected",
+                    "card in your hand",
+				}
+			},
+            c_j8mod_silence_utdr_blackshard = {
+				name = "Endless Night",
+				text = {
+                    "Add a {C:j8mod_vacuum}#1#{}",
+                    "to {C:attention}#2#{} selected",
+                    "card in your hand",
+				}
+			},
+		},
         Other = {
             r_j_j8mod_prophecy = {
                 name = "Reference",    -- This is the same across all reference tooltips
@@ -1271,6 +1538,33 @@ return {
                 "at the same time, and will only add the Jokers",
                 "related to each mod. Requires restart for the",
                 "new Jokers to appear/disappear properly."
+            },
+            j8mod_new_spectrals = "New Spectral Cards",
+            j8mod_new_spectrals_desc = {
+                "Adds Spectral Cards unique to the mod.",
+                "Does not affect the Spectral Cards",
+                "which adds the mod's new Seals,",
+                "as those are added separately."
+            },
+            j8mod_new_seals = "New Seals",
+            j8mod_new_seals_desc = {
+                "Adds new Seals unique to the mod",
+                "alongside their associated Spectral Cards.",
+            },
+            j8mod_new_tags = "New Tags",
+            j8mod_new_tags_desc = {
+                "Adds new Tags",
+                "unique to the mod."
+            },
+            j8mod_new_vouchers = "New Vouchers",
+            j8mod_new_vouchers_desc = {
+                "Adds new Vouchers",
+                "unique to the mod."
+            },
+            j8mod_new_blinds = "New Blinds",
+            j8mod_new_blinds_desc = {
+                "Adds new Blinds",
+                "unique to the mod."
             },
             j8mod_monty_hall_open = "Open Door!",
             j8mod_sandwiched_ex = "Sandwiched!",

@@ -7,6 +7,11 @@ local j8mod_name = J8MOD.name
 
 assert(SMODS.load_file("src/jokers.lua"))()
 assert(SMODS.load_file("src/decks.lua"))()
+assert(SMODS.load_file("src/spectrals.lua"))()
+assert(SMODS.load_file("src/seals.lua"))()
+assert(SMODS.load_file("src/tags.lua"))()
+assert(SMODS.load_file("src/vouchers.lua"))()
+assert(SMODS.load_file("src/blinds.lua"))()
 assert(SMODS.load_file("src/cross-mod.lua"))()
 assert(SMODS.load_file("src/fusion.lua"))()
 assert(SMODS.load_file("config.lua"))()
@@ -414,6 +419,49 @@ local my_config = J8MOD.config
 
 -- Create config UI (Thanks, Paperback!)
 J8MOD.config_tab = function()
+	local node_list = {
+		{
+			n = G.UIT.R,
+			config = { align = "cm", padding = 0.05 },
+			nodes = {
+				{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_the_world_revolving'), align = "cm", } } } },
+				{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_werewire'), align = "cm", } } } },
+				{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_mizzmanaged'), align = "cm", } } } },
+				{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_assimilation_joker'), align = "cm", } } } },
+				{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_expansion_plans'), align = "cm", } } } },
+			}
+		},
+	}
+	local option_strings = {}
+	for options_key, _ in pairs(my_config) do 
+		if options_key ~= j8mod_id then
+			table.insert(option_strings, options_key)
+		end
+	end
+	table.sort(option_strings)
+	for _, options_key in ipairs(option_strings) do 
+		local new_node = {
+			n = G.UIT.R,
+			config = { align = "cl", padding = 0.05 },
+			nodes = {
+				{
+					n = G.UIT.C,
+					config = { align = "cl", padding = -0.25 },
+					nodes = {
+						create_toggle { col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = my_config, ref_value = options_key },
+					}
+				},
+				{
+					n = G.UIT.C,
+					config = { align = "cl", padding = 0.2 },
+					nodes = {
+						{ n = G.UIT.T, config = { text = localize(J8MOD.prefix .. "_" .. options_key), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { text = localize(J8MOD.prefix .. "_" .. options_key .. "_desc"), scale = 0.5 } } },
+					}
+				},
+			}
+		}
+		table.insert(node_list, new_node)
+	end
 	return {
 		n = G.UIT.ROOT,
 		config = { align = 'cm', padding = 0.05, emboss = 0.05, r = 0.1, colour = G.C.BLACK },
@@ -421,94 +469,7 @@ J8MOD.config_tab = function()
 			{
 				n = G.UIT.R,
 				config = { align = 'cm' },
-				nodes = {
-					{
-						n = G.UIT.R,
-						config = { align = "cm", padding = 0.05 },
-						nodes = {
-							{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_the_world_revolving'), align = "cm", } } } },
-							{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_werewire'), align = "cm", } } } },
-							{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_mizzmanaged'), align = "cm", } } } },
-							{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_assimilation_joker'), align = "cm", } } } },
-							{ n = G.UIT.C, nodes = { { n = G.UIT.O, config = { object = create_display_card('j_j8mod_expansion_plans'), align = "cm", } } } },
-						}
-					},
-					{
-						n = G.UIT.R,
-						config = { align = "cl", padding = 0.05 },
-						nodes = {
-							{
-								n = G.UIT.C,
-								config = { align = "cl", padding = -0.25 },
-								nodes = {
-									create_toggle { col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = my_config, ref_value = "no_deltarune_spoilers" },
-								}
-							},
-							{
-								n = G.UIT.C,
-								config = { align = "cl", padding = 0.2 },
-								nodes = {
-									{ n = G.UIT.T, config = { text = localize('j8mod_no_deltarune_spoilers'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { text = localize("j8mod_no_deltarune_spoilers_desc"), scale = 0.5 } } },
-								}
-							},
-						}
-					},
-					{
-						n = G.UIT.R,
-						config = { align = "cl", padding = 0.05 },
-						nodes = {
-							{
-								n = G.UIT.C,
-								config = { align = "cl", padding = -0.25 },
-								nodes = {
-									create_toggle { col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = my_config, ref_value = "furry_mode" },
-								}
-							},
-							{
-								n = G.UIT.C,
-								config = { align = "cl", padding = 0.2 },
-								nodes = {
-									{ n = G.UIT.T, config = { text = localize('j8mod_furry_mode'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { text = localize('j8mod_furry_mode_desc'), scale = 0.5 } } },
-								}
-							},
-						}
-					},
-					{
-						n = G.UIT.R,
-						config = { align = "cl", padding = 0.05 },
-						nodes = {
-							{
-								n = G.UIT.C,
-								config = { align = "cl", padding = -0.25 },
-								nodes = {
-									create_toggle { col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = my_config, ref_value = "enable_crossmod_jokers" },
-								}
-							},
-							{
-								n = G.UIT.C,
-								config = { align = "cl", padding = 0.2 },
-								nodes = {
-									{ n = G.UIT.T, config = { text = localize('j8mod_enable_crossmod_jokers'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { text = localize('j8mod_enable_crossmod_jokers_desc'), scale = 0.5 } } },
-								}
-							},
-						}
-					},
-					{
-						n = G.UIT.R,
-						config = { align = "cm", padding = 0.05 },
-						nodes = {
-							UIBox_button({
-								label = { localize("j8mod_discover_all") or "Discover all" },
-								button = 'j8mod_discover_all'
-							}),
-
-							UIBox_button({
-								label = { localize("j8mod_undiscover_all") or "Undiscover all" },
-								button = 'j8mod_undiscover_all'
-							})
-						}
-					},
-				}
+				nodes = node_list
 			},
 		}
 	}
@@ -747,8 +708,26 @@ SMODS.Atlas {
 
 SMODS.Atlas {
 
+	key = "j8jokers2",
+	path = "jokers-2.png",
+	px = 71,
+	py = 95
+
+}
+
+SMODS.Atlas {
+
 	key = "j8jokers-dlc",
 	path = "jokers-dlc.png",
+	px = 71,
+	py = 95
+
+}
+
+SMODS.Atlas {
+
+	key = "j8jokers-dlc2",
+	path = "jokers-dlc-2.png",
 	px = 71,
 	py = 95
 
@@ -801,6 +780,27 @@ SMODS.Atlas {
 }
 
 SMODS.Atlas {
+	key = "swatchlings",
+	path = "swatchlings.png",
+	px = 71, py = 95
+}
+
+SMODS.Atlas {
+	key = "j8jokers-yoshi",
+	path = "jokers-yoshi.png",
+	px = 71, py = 95
+}
+
+SMODS.Atlas {
+	key = "j8jokers-dice",
+	path = "jokers-dice.png",
+	px = 71, py = 95
+}
+
+-- ## OTHER ATLASES ##
+
+
+SMODS.Atlas {
 
 	key = "j8decks",
 	path = "decks-temp.png",
@@ -809,46 +809,69 @@ SMODS.Atlas {
 
 }
 
+
 SMODS.Atlas {
-	key = "swatchlings",
-	path = "swatchlings.png",
-	px = 71, py = 95
+
+	key = "j8decks2",
+	path = "decks-2.png",
+	px = 71,
+	py = 95
+
 }
 
---[[
-SMODS.Atlas({
-	key = "modicon",
-	path = "modicon.png",
+SMODS.Atlas {
+
+	key = "j8spectrals",
+	path = "spectrals.png",
+	px = 65,
+	py = 95
+
+}
+
+SMODS.Atlas {
+
+	key = "j8spectrals-utdr",
+	path = "spectrals-prophecy.png",
+	px = 65,
+	py = 95
+
+}
+
+SMODS.Atlas {
+
+	key = "j8seals",
+	path = "seals.png",
+	px = 71,
+	py = 95
+
+}
+
+SMODS.Atlas {
+
+	key = "j8tags",
+	path = "tags.png",
 	px = 34,
-	py = 34,
-	atlas_table = "ASSET_ATLAS"
-})
-]]
+	py = 34
 
--- ## POOLS ##
+}
 
--- no longer doing this
---[[
-SMODS.ObjectType({
-	key = "j8mod_meal_ticket", -- The prefix is not added automatically so it's recommended to add it yourself
-	default = "j_ice_cream",
-	cards = {
-		j_gros_michel = true,
-		j_egg = true,
-		j_ice_cream = true,
-		j_cavendish = true,
-		j_turtle_bean = true,
-		j_diet_cola = true,
-		j_popcorn = true,
-		j_ramen = true,
-		j_selzer = true,
-		j_j8mod_sandwich_pick = true,
-		j_j8mod_loco_moco = true,
-		j_j8mod_milkshake = true,
-		j_j8mod_marzipan_decoration = true
-	},
-})
-]]
+SMODS.Atlas {
+
+	key = "j8vouchers",
+	path = "seals.png",
+	px = 61,
+	py = 95
+
+}
+
+SMODS.Atlas {
+    key = "j8blinds",
+    path = "blinds.png",
+    px = 34,
+    py = 34,
+}
+
+-- ## OBJECT TYPES/POOLS ##
 
 SMODS.ObjectType({
 	key = "j8mod_waterproof_banned_jokers", -- The prefix is not added automatically so it's recommended to add it yourself
@@ -1093,6 +1116,10 @@ SMODS.Gradient({
 	cycle = 5,
 	interpolation = 'trig'
 })
+
+loc_colour('red')
+G.ARGS.LOC_COLOURS['j8mod_latex'] = HEX('2F3142')
+G.ARGS.LOC_COLOURS['j8mod_vacuum'] = HEX('A8B4C0')
 
 -- ## FUSIONS
 
