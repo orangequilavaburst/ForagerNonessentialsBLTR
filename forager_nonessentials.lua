@@ -442,7 +442,7 @@ J8MOD.config_tab = function()
 	for _, options_key in ipairs(option_strings) do 
 		local new_node = {
 			n = G.UIT.R,
-			config = { align = "cl", padding = 0.05 },
+			config = { align = "cl", padding = 0.025 },
 			nodes = {
 				{
 					n = G.UIT.C,
@@ -455,7 +455,7 @@ J8MOD.config_tab = function()
 					n = G.UIT.C,
 					config = { align = "cl", padding = 0.2 },
 					nodes = {
-						{ n = G.UIT.T, config = { text = localize(J8MOD.prefix .. "_" .. options_key), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { text = localize(J8MOD.prefix .. "_" .. options_key .. "_desc"), scale = 0.5 } } },
+						{ n = G.UIT.T, config = { text = localize(J8MOD.prefix .. "_" .. options_key), scale = 0.45, colour = G.C.UI.TEXT_LIGHT, tooltip = { text = localize(J8MOD.prefix .. "_" .. options_key .. "_desc"), scale = 0.5 } } },
 					}
 				},
 			}
