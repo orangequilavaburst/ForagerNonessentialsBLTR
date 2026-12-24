@@ -1,0 +1,19 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = -6
+
+# thank you AllUniversal
+
+# init_game_object(): Inject variable initialization
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = '''
+win_ante = 8,
+'''
+position = "before"
+payload = '''
+last_used_tag = nil,
+'''
+match_indent = true

@@ -876,7 +876,6 @@ return {
                     "Lose {C:money}$#1#{} and",
                     "creates the last",
                     "consumed {C:attention}Tag{}",
-                    "{C:inactive}(Currently {C:attention}#2#{C:inactive})"
 				}
 			},
             c_j8mod_vestige_utdr = {
@@ -885,7 +884,6 @@ return {
                     "Lose {C:money}$#1#{} and",
                     "creates the last",
                     "consumed {C:attention}Tag{}",
-                    "{C:inactive}(Currently {C:attention}#2#{C:inactive})"
 				}
 			},
             c_j8mod_vestige_utdr_blackshard = {
@@ -893,34 +891,33 @@ return {
 				text = {
                     "Creates the last",
                     "consumed {C:attention}Tag{}",
-                    "{C:inactive}(Currently {C:attention}#2#{C:inactive})"
 				}
 			},
             c_j8mod_gravity = {
 				name = "Gravity",
 				text = {
-                    "Upgrades level of a",
-                    "{C:attention}random #1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
-                    "downgrades level of {C:attention}most{}",
-                    "{C:attention}played #1#{} by {C:attention}#3#{} levels", -- "k_poker_hand"
-                    "{C:inactive}(Currently {C:attention}#4#{C:inactive})" -- most recent poker hand
+                    "Upgrades level of a random",
+                    "{C:attention}#1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
+                    "downgrades level of most played",
+                    "{C:attention}#3#{} by {C:attention}#4#{} levels", -- "k_poker_hand"
+                    "{C:inactive}(Currently {C:attention}#5#{C:inactive})" -- most recent poker hand
 				}
 			},
             c_j8mod_gravity_utdr = {
 				name = "Coldwater",
 				text = {
-                    "Upgrades level of a",
-                    "{C:attention}random #1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
-                    "downgrades level of {C:attention}most{}",
-                    "{C:attention}played #1#{} by {C:attention}#3#{} levels", -- "k_poker_hand"
-                    "{C:inactive}(Currently {C:attention}#4#{C:inactive})" -- most recent poker hand
+                    "Upgrades level of a random",
+                    "{C:attention}#1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
+                    "downgrades level of most played",
+                    "{C:attention}#3#{} by {C:attention}#4#{} levels", -- "k_poker_hand"
+                    "{C:inactive}(Currently {C:attention}#5#{C:inactive})" -- most recent poker hand
 				}
 			},
             c_j8mod_gravity_utdr_blackshard = {
 				name = "Coldwater",
 				text = {
-                    "Upgrades level of a",
-                    "{C:attention}random #1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
+                    "Upgrades level of a random",
+                    "{C:attention}#1#{} by {C:attention}#2#{} levels,", -- "k_poker_hand"
 				}
 			},
             c_j8mod_acolyte = {

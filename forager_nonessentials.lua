@@ -1092,6 +1092,23 @@ function SMODS.add_card(t)
 	return SMODS_add_card_hook(t)
 end
 
+-- ## MOD CALCULATE ##
+
+SMODS.current_mod.calculate = function(self, context)
+    -- Vestige stuff
+	if context.tag_triggered and G.GAME then
+		G.GAME.last_used_tag = context.tag_triggered
+	end
+end
+
+-- This changes variables globally each round
+function SMODS.current_mod.reset_game_globals(run_start)
+	if run_start then
+		G.GAME.current_round.j8mod_bookmark_rank = "None"
+		G.GAME.last_used_tag = nil
+	end
+end
+
 -- ## GRADIENTS ##
 
 SMODS.Gradient({

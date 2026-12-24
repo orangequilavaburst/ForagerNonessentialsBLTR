@@ -662,7 +662,7 @@ SMODS.Joker {
 	unlocked = true,
 	loc_vars = function(self, info_queue, card)
 		info_queue[#info_queue + 1] = { key = "credits_j8", set = "Other" }
-		return { vars = { (G.GAME.current_round.j8mod_bookmark_rank and G.GAME.current_round.j8mod_bookmark_rank ~= "None") and localize((G.GAME.current_round.j8mod_bookmark_rank), 'ranks') or "None" } }
+		return { vars = { (G.GAME.current_round.j8mod_bookmark_rank and G.GAME.current_round.j8mod_bookmark_rank ~= "None") and localize((G.GAME.current_round.j8mod_bookmark_rank), 'ranks') or localize("k_none") } }
 	end,
 	calculate = function(self, card, context)
 		if (context.setting_blind or context.after) and not context.blueprint then
@@ -2105,7 +2105,7 @@ SMODS.Joker {
 			info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement_type]
 		end
 		info_queue[#info_queue + 1] = { key = "credits_overgrownrobot", set = "Other" }
-		return { vars = { card.ability.extra.enhancement_type and localize({ type = 'name_text', set = "Enhanced", key = card.ability.extra.enhancement_type }) or 'Nothing', localize({ type = 'name_text', set = "Enhanced", key = "m_stone" }) or "Stone Card" } }
+		return { vars = { card.ability.extra.enhancement_type and localize({ type = 'name_text', set = "Enhanced", key = card.ability.extra.enhancement_type }) or localize("k_none"), localize({ type = 'name_text', set = "Enhanced", key = "m_stone" }) or "Stone Card" } }
 	end,
 	calculate = function(self, card, context)
 		-- thanks, somethingcom515 !
@@ -4463,13 +4463,6 @@ SMODS.Joker {
 	end
 
 }
-
--- This changes variables globally each round
-function SMODS.current_mod.reset_game_globals(run_start)
-	if run_start then
-		G.GAME.current_round.j8mod_bookmark_rank = "None"
-	end
-end
 
 -- ## REMOVED JOKERS ##
 
