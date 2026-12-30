@@ -1042,7 +1042,7 @@ return {
                     "{C:attention}Doubles{} score requirement",
                     "of next Blind and",
                     "creates an {V:1}#1#{} #2#", -- {rarity} Joker
-                    "with a random {C:dark_edition}#3#", -- edition
+                    "with a random {C:dark_edition}Edition", -- edition
                     "{C:inactive}(Must have room)"
 				}
 			},
@@ -1052,7 +1052,7 @@ return {
                     "{C:attention}Doubles{} score requirement",
                     "of next Blind and",
                     "creates an {V:1}#1#{} #2#", -- {rarity} Joker
-                    "with a random {C:dark_edition}#3#", -- edition
+                    "with a random {C:dark_edition}Edition", -- edition
                     "{C:inactive}(Must have room)"
 				}
 			},
@@ -1060,7 +1060,7 @@ return {
 				name = "Gallery",
 				text = {
                     "Creates an {V:1}#1#{} #2#", -- {rarity} Joker
-                    "with a random {C:dark_edition}#3#", -- edition
+                    "with a random {C:dark_edition}Edition", -- edition
                     "{C:inactive}(Must have room)"
 				}
 			},
@@ -1068,20 +1068,20 @@ return {
 				name = "Synthesis",
 				text = {
                     "{C:green}#1# in #2#{} chance to",
-                    "redeem a random {C:attention}#1#" -- Voucher
+                    "redeem a random {C:attention}#3#" -- Voucher
 				}
 			},
             c_j8mod_synthesis_utdr = {
 				name = "Roots",
 				text = {
                     "{C:green}#1# in #2#{} chance to",
-                    "redeem a random {C:attention}#1#" -- Voucher
+                    "redeem a random {C:attention}#3#" -- Voucher
 				}
 			},
             c_j8mod_synthesis_utdr_blackshard = {
 				name = "Roots",
 				text = {
-                    "Redeems a random {C:attention}#1#" -- Voucher
+                    "Redeems a random {C:attention}#3#" -- Voucher
 				}
 			},
             c_j8mod_euphoria = {
@@ -1134,6 +1134,23 @@ return {
 			},
 		},
         Other = {
+            j8mod_latex_seal = {
+                name = "Latex Seal",
+                text = {
+                    "{X:mult,C:white} X#3# {} Mult after cards score",
+                    "{C:green}#1# in #2#{} chance to create",
+                    "a {C:dark_edition}#4#{} after scoring",
+                    "if card was in scoring hand"
+                },
+            },
+            j8mod_vacuum_seal = {
+                name = "Vacuum Seal",
+                text = {
+                    "Levels up played {C:attention}#3#{} by",
+                    "{C:chips}+#1#{} Chips and {C:mult}+#2#{} Mult if",
+                    "card was in scoring hand"
+                },
+            },
             r_j_j8mod_prophecy = {
                 name = "Reference",    -- This is the same across all reference tooltips
                 text = { "Deltarune" } -- Sub out "Deltarune" for whatever media your Joker is a reference to
@@ -1506,6 +1523,10 @@ return {
         }
     },
     misc = {
+        labels = {
+            j8mod_latex_seal = "Latex Seal",
+            j8mod_vacuum_seal = "Vacuum Seal",
+        },
         dictionary = {
             k_seal = "Seal",
             j8mod_no_deltarune_spoilers = "No Deltarune Spoilers",

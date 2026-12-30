@@ -227,34 +227,7 @@ if utdr_mod_exists and J8MOD.config.enable_crossmod_jokers then
                         message = localize("j8mod_tagged_ex"),
                         colour = G.C.GREEN,
                         func = function()
-                            G.E_MANAGER:add_event(Event({
-                                trigger = "immediate",
-                                func = function()
-                                    --- Credits to Eremel
-                                    local tag_pool = get_current_pool('Tag')
-                                    local selected_tag = pseudorandom_element(tag_pool, 'j8mod_tactical_dreemurr')
-                                    local it = 1
-                                    while selected_tag == 'UNAVAILABLE' do
-                                        it = it + 1
-                                        selected_tag = pseudorandom_element(tag_pool,
-                                            'j8mod_tactical_dreemurr_resample' .. it)
-                                    end
-                                    local tag = Tag(selected_tag)
-                                    if tag.name == "Orbital Tag" then
-                                        local _poker_hands = {}
-                                        for k, v in pairs(G.GAME.hands) do
-                                            if v.visible then
-                                                _poker_hands[#_poker_hands + 1] = k
-                                            end
-                                        end
-                                        tag.ability.orbital_hand = pseudorandom_element(_poker_hands,
-                                            "j8mod_tactical_dreemurr_orbital_tag")
-                                    end
-                                    tag:set_ability()
-                                    add_tag(tag)
-                                    return true
-                                end
-                            }))
+                            SMODS.create_tag({seed = 'j8mod_tactical_dreemurr'})
                         end
                     }
                 end
@@ -838,33 +811,7 @@ if ortalab_mod_exists and J8MOD.config.enable_crossmod_jokers then
                         message = localize("j8mod_tagged_ex"),
                         colour = G.C.GREEN,
                         func = function()
-                            G.E_MANAGER:add_event(Event({
-                                trigger = "immediate",
-                                func = function()
-                                    --- Credits to Eremel
-                                    local tag_pool = get_current_pool('Tag')
-                                    local selected_tag = pseudorandom_element(tag_pool, 'j8mod_xortalab_self_insert')
-                                    local it = 1
-                                    while selected_tag == 'UNAVAILABLE' do
-                                        it = it + 1
-                                        selected_tag = pseudorandom_element(tag_pool, 'j8mod_xortalab_self_insert' .. it)
-                                    end
-                                    local tag = Tag(selected_tag)
-                                    if tag.name == "Orbital Tag" then
-                                        local _poker_hands = {}
-                                        for k, v in pairs(G.GAME.hands) do
-                                            if v.visible then
-                                                _poker_hands[#_poker_hands + 1] = k
-                                            end
-                                        end
-                                        tag.ability.orbital_hand = pseudorandom_element(_poker_hands,
-                                            "j8mod_xortalab_self_insert_orbital_tag")
-                                    end
-                                    tag:set_ability()
-                                    add_tag(tag)
-                                    return true
-                                end
-                            }))
+                            SMODS.create_tag({seed = 'j8mod_xortalab_self_insert'})
                         end
                     }
                 end

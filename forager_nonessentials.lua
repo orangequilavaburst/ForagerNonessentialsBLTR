@@ -5,6 +5,13 @@ local j8mod_id = J8MOD.id
 local j8mod_name = J8MOD.name
 --print("mod id: " .. j8mod_id)
 
+loc_colour('red')
+G.C.j8mod_LATEX = HEX('2F3142')
+G.ARGS.LOC_COLOURS['j8mod_latex'] = G.C.j8mod_LATEX
+G.C.j8mod_VACUUM = HEX('A8B4C0')
+G.ARGS.LOC_COLOURS['j8mod_vacuum'] = G.C.j8mod_VACUUM
+print(G.C)
+
 assert(SMODS.load_file("src/jokers.lua"))()
 assert(SMODS.load_file("src/decks.lua"))()
 assert(SMODS.load_file("src/spectrals.lua"))()
@@ -1097,7 +1104,29 @@ end
 SMODS.current_mod.calculate = function(self, context)
     -- Vestige stuff
 	if context.tag_triggered and G.GAME then
-		G.GAME.last_used_tag = context.tag_triggered
+		G.GAME.j8mod_last_used_tag = context.tag_triggered
+		return nil, true
+	end
+	-- Metamorphosis stuff
+	if G.GAME.j8mod_blind_upgrades_queued then
+		if context.starting_shop and G.GAME.j8mod_blind_upgrades_queued > 0 then
+			print("metamorphosis stuff")
+            --print("changing ante!")
+			for blind_type, blind in pairs(G.GAME.round_resets.blind_choices) do
+				print(blind_type .. ": " .. blind)
+				if G.GAME.j8mod_blind_upgrades_queued > 0 then
+					if blind_type ~= "Boss" and G.GAME.round_resets.blind_states[blind_type] == "Upcoming" or G.GAME.round_resets.blind_states[blind_type] == "Select" then
+						J8MOD.switch_blind(blind_type, "boss", false)
+						G.GAME.j8mod_blind_upgrades_queued = G.GAME.j8mod_blind_upgrades_queued - 1
+					end
+				end
+			end
+            return nil, true
+        end
+	end
+	-- Construct stuff
+	if G.GAME.j8mod_blind_score_doubles_queued then
+		
 	end
 end
 
@@ -1105,7 +1134,9 @@ end
 function SMODS.current_mod.reset_game_globals(run_start)
 	if run_start then
 		G.GAME.current_round.j8mod_bookmark_rank = "None"
-		G.GAME.last_used_tag = nil
+		G.GAME.j8mod_last_used_tag = nil
+		G.GAME.j8mod_blind_upgrades_queued = 0
+		G.GAME.j8mod_blind_score_doubles_queued = 0
 	end
 end
 
@@ -1133,10 +1164,6 @@ SMODS.Gradient({
 	cycle = 5,
 	interpolation = 'trig'
 })
-
-loc_colour('red')
-G.ARGS.LOC_COLOURS['j8mod_latex'] = HEX('2F3142')
-G.ARGS.LOC_COLOURS['j8mod_vacuum'] = HEX('A8B4C0')
 
 -- ## FUSIONS
 
@@ -1441,4 +1468,53 @@ function create_display_card(key)
 	card.no_ui = true
 	card.states.drag.can = false
 	return card
+end
+
+-- used for some Spectral card shenanigans
+J8MOD.switch_blind = function(blind_type, blind_change_to, fancy_animation) -- Camel Case, lower case, boolean
+	--print(blind_type .. " into blind of kind " .. blind_change_to)	
+	if fancy_animation and G.blind_select_opts then
+		G.E_MANAGER:add_event(Event({
+			trigger = 'after',
+			delay = 1.0,
+			func = function()
+				play_sound('other1')
+				G.blind_select_opts[string.lower(blind_type)]:set_role({ xy_bond = 'Weak' })
+				G.blind_select_opts[string.lower(blind_type)].alignment.offset.y = 20
+				return true
+			end
+		}))
+		G.E_MANAGER:add_event(Event({
+			trigger = 'after',
+			delay = 0.3,
+			func = (function()
+				local par = G.blind_select_opts[string.lower(blind_type)].parent
+				G.GAME.round_resets.blind_choices[blind_type] = SMODS.get_new_blind(blind_change_to)
+
+				--print(G.GAME.round_resets.blind_choices[blind_type])
+
+				G.blind_select_opts[string.lower(blind_type)]:remove()
+				G.blind_select_opts[string.lower(blind_type)] = UIBox {
+					T = { par.T.x, 0, 0, 0, },
+					definition =
+					{ n = G.UIT.ROOT, config = { align = "cm", colour = G.C.CLEAR }, nodes = {
+						UIBox_dyn_container({ create_UIBox_blind_choice(blind_type) }, false, get_blind_main_colour(blind_type), mix_colours(G.C.BLACK, get_blind_main_colour(blind_type), 0.8))
+					} },
+					config = { align = "bmi",
+						offset = { x = 0, y = G.ROOM.T.y + 9 },
+						major = par,
+						xy_bond = 'Weak'
+					}
+				}
+				par.config.object = G.blind_select_opts[string.lower(blind_type)]
+				par.config.object:recalculate()
+				G.blind_select_opts[string.lower(blind_type)].parent = par
+				G.blind_select_opts[string.lower(blind_type)].alignment.offset.y = 0
+
+				return true
+			end)
+		}))
+	else
+		G.GAME.round_resets.blind_choices[blind_type] = SMODS.get_new_blind(blind_change_to)
+	end
 end

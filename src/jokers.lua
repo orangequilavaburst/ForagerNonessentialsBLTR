@@ -55,20 +55,6 @@ SMODS.Joker {
 					end
 				}))
 			end
-			--[[
-			G.E_MANAGER:add_event(Event({
-				trigger = 'after',
-				delay = 0.1,
-				func = function()
-					if G.consumeables.config.card_limit > #G.consumeables.cards then
-						play_sound('timpani')
-						add_tag(Tag("tag_ethereal"))
-						card:juice_up(0.3, 0.5)
-					end
-					return true
-				end
-			}))
-			]]
 			card:shatter()
 		end
 		if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
@@ -629,8 +615,7 @@ SMODS.Joker {
 					func = function()
 						G.E_MANAGER:add_event(Event({
 							func = function()
-								play_sound("tarot1")
-								add_tag(Tag(G.GAME.round_resets.blind_tags[G.GAME.blind:get_type()]))
+								SMODS.create_tag({key = G.GAME.round_resets.blind_tags[G.GAME.blind:get_type()]})
 								return true
 							end
 						}))
@@ -1341,27 +1326,7 @@ SMODS.Joker {
 						G.E_MANAGER:add_event(Event({
 							trigger = "immediate",
 							func = function()
-								--- Credits to Eremel
-								local tag_pool = get_current_pool('Tag')
-								local selected_tag = pseudorandom_element(tag_pool, 'j8mod_fursona')
-								local it = 1
-								while selected_tag == 'UNAVAILABLE' do
-									it = it + 1
-									selected_tag = pseudorandom_element(tag_pool, 'j8mod_fursona_resample' .. it)
-								end
-								local tag = Tag(selected_tag)
-								if tag.name == "Orbital Tag" then
-									local _poker_hands = {}
-									for k, v in pairs(G.GAME.hands) do
-										if v.visible then
-											_poker_hands[#_poker_hands + 1] = k
-										end
-									end
-									tag.ability.orbital_hand = pseudorandom_element(_poker_hands,
-										"j8mod_fursona_orbital_tag")
-								end
-								tag:set_ability()
-								add_tag(tag)
+                            	SMODS.create_tag({seed = 'j8mod_fursona'})
 								return true
 							end
 						}))
@@ -1721,33 +1686,7 @@ SMODS.Joker {
 					message = localize("j8mod_tagged_ex"),
 					colour = G.C.GREEN,
 					func = function()
-						G.E_MANAGER:add_event(Event({
-							trigger = "immediate",
-							func = function()
-								--- Credits to Eremel
-								local tag_pool = get_current_pool('Tag')
-								local selected_tag = pseudorandom_element(tag_pool, 'j8mod_thrift_shop')
-								local it = 1
-								while selected_tag == 'UNAVAILABLE' do
-									it = it + 1
-									selected_tag = pseudorandom_element(tag_pool, 'j8mod_thrift_shop_resample' .. it)
-								end
-								local tag = Tag(selected_tag)
-								if tag.name == "Orbital Tag" then
-									local _poker_hands = {}
-									for k, v in pairs(G.GAME.hands) do
-										if v.visible then
-											_poker_hands[#_poker_hands + 1] = k
-										end
-									end
-									tag.ability.orbital_hand = pseudorandom_element(_poker_hands,
-										"j8mod_thrift_shop_orbital_tag")
-								end
-								tag:set_ability()
-								add_tag(tag)
-								return true
-							end
-						}))
+						SMODS.create_tag({seed = 'j8mod_thrift_shop'})
 						return true
 					end
 				}
