@@ -137,6 +137,26 @@ if utdr_mod_exists and J8MOD.config.enable_crossmod_jokers then
             info_queue[#info_queue + 1] = { key = "credits_j8", set = "Other" }
             return { vars = { localize { type = 'name_text', key = "c_strength", set = 'Tarot' }, localize { type = 'name_text', key = "p_arcana_normal", set = 'Other' } } }
         end,
+        calculate = function(self, card, context)
+            if context.create_booster_card and context.booster.config.center.kind == "Arcana" and not context.blueprint then
+                local index = 0
+                for i, _ in ipairs(SMODS.find_card(card.config.center.key)) do
+                    if _ == card then
+                        index = i
+                    end
+                end
+                if context.index == index then
+                    return {
+                        booster_create_flags = {
+                            set = "Tarot",
+                            area = G.pack_cards,
+                            key = "c_strength",
+                            skip_materialize = true,
+                        }
+                    }
+                end
+            end
+        end
     }
 
     -- Goner Kid
@@ -163,6 +183,40 @@ if utdr_mod_exists and J8MOD.config.enable_crossmod_jokers then
             return { vars = { localize("k_spectral") } }
         end,
         calculate = function(self, card, context)
+            if context.create_booster_card and not context.blueprint then
+                local index = 1
+                local has_telescope = #SMODS.find_card("v_telescope") > 0 and context.booster.config.center.kind == "Celestial"
+                local has_abberant = #SMODS.find_card("j_j8mod_xUTDR_mr_sunshine_and_abberant") > 0 and context.booster.config.center.kind == "Arcana"
+                if has_telescope or has_abberant or next(SMODS.find_card(card.config.center.key)) then
+                    -- telescope voucher
+                    if has_telescope then
+                        index = index + 1
+                    end
+                    -- mr sunshine and abberant
+                    if has_abberant then
+                        index = index + #SMODS.find_card("j_j8mod_xUTDR_mr_sunshine_and_abberant")
+                    end
+                    -- duplicates
+                    local goner_index = 0
+                    for i, _ in ipairs(SMODS.find_card(card.config.center.key)) do
+                        if _ == card then
+                            goner_index = i
+                        end
+                    end
+                    index = index + goner_index - 1
+                end
+                if context.index == index then
+                    return {
+                        booster_create_flags = {
+                            set = "Spectral",
+                            area = G.pack_cards,
+                            skip_materialize = true,
+                            soulable = true,
+                            key_append = "ar2"
+                        }
+                    }
+                end
+            end
             if context.open_booster and not context.blueprint then
                 if not context.card.draw_cards then
                     G.E_MANAGER:add_event(Event({
@@ -240,36 +294,6 @@ if utdr_mod_exists and J8MOD.config.enable_crossmod_jokers then
         end
     }
 
-
-    -- Booster Pack ownership
-
-    for key, prototype in pairs(G.P_CENTERS) do
-        if prototype.set == "Booster" then
-            local ref = prototype.create_card
-            SMODS.Booster:take_ownership(key, {
-                create_card = function(self, card, i)
-                    if next(SMODS.find_card("j_j8mod_xUTDR_mr_sunshine_and_abberant")) and self.kind and self.kind == "Arcana" and i == 1 then
-                        return {
-                            set = "Tarot",
-                            key = "c_strength",
-                            area = G.pack_cards,
-                            skip_materialize = true,
-                        }
-                    elseif next(SMODS.find_card("j_j8mod_xUTDR_goner_kid")) and i == prototype.config.extra + (G.GAME.modifiers.booster_size_mod or 0) then
-                        return {
-                            set = "Spectral",
-                            area = G.pack_cards,
-                            skip_materialize = true,
-                            soulable = true,
-                            key_append =
-                            "ar2"
-                        }
-                    end
-                    return ref(self, card, i)
-                end
-            }, true)
-        end
-    end
 end
 
 if elle_mod_exists and J8MOD.config.enable_crossmod_jokers then

@@ -865,7 +865,7 @@ SMODS.Atlas {
 SMODS.Atlas {
 
 	key = "j8vouchers",
-	path = "seals.png",
+	path = "vouchers.png",
 	px = 61,
 	py = 95
 
