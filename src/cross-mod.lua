@@ -835,7 +835,9 @@ if ortalab_mod_exists and J8MOD.config.enable_crossmod_jokers then
                         message = localize("j8mod_tagged_ex"),
                         colour = G.C.GREEN,
                         func = function()
-                            SMODS.create_tag({seed = 'j8mod_xortalab_self_insert'})
+                            SMODS.create_tag({
+                                seed = 'j8mod_xortalab_self_insert'
+                            })
                         end
                     }
                 end

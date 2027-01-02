@@ -532,7 +532,9 @@ if J8MOD.config.new_spectrals then
             G.E_MANAGER:add_event(Event({
                 trigger = "immediate",
                 func = function()
-                    SMODS.create_tag({key = card.ability.extra.tag_type})
+                    SMODS.create_tag({
+                        key = card.ability.extra.tag_type,
+                    })
                     return true
                 end
             }))
@@ -613,7 +615,10 @@ if J8MOD.config.new_spectrals then
             end
             delay(0.125)
             for _, tag in ipairs(card.ability.extra.tag_types) do
-                SMODS.create_tag({key = tag})
+                SMODS.create_tag({
+                    key = tag,
+                    immediate = true
+                })
             end
             delay(0.5)
         end,

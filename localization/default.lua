@@ -1133,6 +1133,64 @@ return {
 				}
 			},
 		},
+        Voucher = {
+            v_j8mod_bike_voucher = {
+                name = "Bike Voucher",
+                text = {
+                    "Defeating a {C:attention}Boss Blind{}",
+                    "rewards this {C:attention}#1#'s{}",
+                    "unclaimed {C:attention}#2#{}"
+                }
+            },
+            v_j8mod_eon_ticket = {
+                name = "Eon Ticket",
+                text = {
+                    "{C:attention}Doubles{} the number",
+                    "of {C:attention}#1#{} per Blind"
+                }
+            },
+            v_j8mod_eye_contacts = {
+                name = "Eye Contacts",
+                text = {
+                    "Increases payout of {C:attention}#1#{}",
+                    "and {C:attention}#2#{} by {C:money}$#3#{}"
+                }
+            },
+            v_j8mod_golden_eye = {
+                name = "Golden Eye",
+                text = {
+                    "Increases payout of all",
+                    "Blinds by {C:money}$#1#{}"
+                }
+            },
+            v_j8mod_expansion_pack = {
+                name = "Expansion Pack",
+                text = {
+                    "{C:attention}+#1#{} extra cards in Booster Packs"
+                }
+            },
+            v_j8mod_stop_n_swap = {
+                name = "Stop n' Swap",
+                text = {
+                    "{C:attention}+#1#{} Booster Packs in shop",
+                }
+            },
+            v_j8mod_meal_ticket = {
+                name = "Meal Ticket",
+                text = {
+                    "Each initial shop contains",
+                    "an additional food {C:attention}#1#"
+                }
+            },
+            v_j8mod_lottery_ticket = {
+                name = "Lottery Ticket",
+                text = {
+                    "Each initial shop contains",
+                    "an additional {C:attention}free{} copy",
+                    "of {V:1}#1#{}"
+                }
+            },
+        },
         Other = {
             j8mod_latex_seal = {
                 name = "Latex Seal",
@@ -1614,6 +1672,7 @@ return {
             j8mod_discover_all = "Discover All Jokers",
             j8mod_undiscover_all = "Undiscover All Jokers",
             j8mod_skip_tag = "Skip Tag",
+            j8mod_skip_tag_plural = "Skip Tags",
             j8mod_skip_reward = "Skip Reward",
             j8mod_funnybones_extra = {
                 _rank = {
